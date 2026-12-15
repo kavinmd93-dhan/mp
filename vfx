@@ -1,0 +1,1089 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MAYURAN PICTURES - Photography, Video Editing and Aerial Cinematography">
+<title>MAYURAN PICTURES | Creative Studio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #030506;
+    color: white;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+section {
+    padding: 100px 8%;
+}
+
+/* NAVBAR */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 7%;
+    background: rgba(3,5,6,.88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span,
+.section-heading span,
+.about h2 span {
+    color: #00e5ff;
+}
+
+nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+nav ul a {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+nav ul a:hover {
+    color: #00e5ff;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 120px 8% 80px;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.96), rgba(0,0,0,.65), rgba(0,0,0,.3)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=90")
+        center/cover;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 700px;
+}
+
+.small-title {
+    color: #00e5ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(60px,9vw,110px);
+    line-height: .88;
+    font-weight: 900;
+    letter-spacing: -5px;
+}
+
+.outline {
+    color: transparent;
+    -webkit-text-stroke: 2px white;
+}
+
+.hero p {
+    max-width: 570px;
+    margin: 30px 0;
+    color: #aaa;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 26px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.primary {
+    background: #00e5ff;
+    color: #000;
+}
+
+.primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,229,255,.3);
+}
+
+.secondary {
+    border: 1px solid rgba(255,255,255,.4);
+}
+
+.secondary:hover {
+    color: #00e5ff;
+    border-color: #00e5ff;
+}
+
+/* DRONE ANIMATION */
+
+.drone {
+    position: absolute;
+    width: 260px;
+    height: 150px;
+    right: 8%;
+    top: 18%;
+    z-index: 5;
+    transform-origin: center;
+    animation: droneFloat 3s ease-in-out infinite;
+    transition: top 3s ease, right 3s ease;
+    filter: drop-shadow(0 15px 15px rgba(0,0,0,.7));
+}
+
+@keyframes droneFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-22px) rotate(3deg);
+    }
+}
+
+.drone-body {
+    position: absolute;
+    width: 105px;
+    height: 55px;
+    left: 78px;
+    top: 48px;
+    background: linear-gradient(145deg,#aaa,#555);
+    border-radius: 35px 35px 25px 25px;
+    box-shadow: inset 0 5px 10px #ccc;
+    z-index: 3;
+}
+
+.drone-body::before {
+    content: "";
+    position: absolute;
+    width: 65px;
+    height: 10px;
+    left: 20px;
+    top: 10px;
+    background: #777;
+    border-radius: 20px;
+}
+
+.drone-camera {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    left: 112px;
+    top: 85px;
+    border-radius: 50%;
+    background: #222;
+    z-index: 4;
+}
+
+.drone-lens {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 7px;
+    top: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle,#00e5ff,#111 70%);
+    border: 4px solid #555;
+}
+
+.arm {
+    position: absolute;
+    width: 95px;
+    height: 12px;
+    background: linear-gradient(#999,#444);
+    border-radius: 20px;
+    z-index: 2;
+}
+
+.front-left {
+    left: 15px;
+    top: 38px;
+    transform: rotate(25deg);
+}
+
+.front-right {
+    right: 15px;
+    top: 38px;
+    transform: rotate(-25deg);
+}
+
+.back-left {
+    left: 15px;
+    top: 100px;
+    transform: rotate(-25deg);
+}
+
+.back-right {
+    right: 15px;
+    top: 100px;
+    transform: rotate(25deg);
+}
+
+.rotor {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    border: 2px solid rgba(255,255,255,.6);
+    border-radius: 50%;
+    z-index: 5;
+    animation: propellerSpin .12s linear infinite;
+}
+
+.rotor::before,
+.rotor::after {
+    content: "";
+    position: absolute;
+    background: rgba(255,255,255,.85);
+    border-radius: 50%;
+}
+
+.rotor::before {
+    width: 48px;
+    height: 3px;
+    left: 2px;
+    top: 24px;
+}
+
+.rotor::after {
+    width: 3px;
+    height: 48px;
+    left: 24px;
+    top: 2px;
+}
+
+@keyframes propellerSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.rotor.front-left { left: 0; top: 5px; }
+.rotor.front-right { right: 0; top: 5px; }
+.rotor.back-left { left: 0; bottom: 0; }
+.rotor.back-right { right: 0; bottom: 0; }
+
+/* COMMON */
+
+.section-heading {
+    margin-bottom: 50px;
+}
+
+.section-heading h2 {
+    font-size: 55px;
+    font-weight: 900;
+}
+
+.section-heading p {
+    margin-top: 15px;
+    color: #888;
+    line-height: 1.7;
+}
+
+/* SERVICES */
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.card {
+    min-height: 240px;
+    padding: 30px;
+    background: #090d0f;
+    border: 1px solid #26343a;
+    border-radius: 16px;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #00e5ff;
+    box-shadow: 0 20px 50px rgba(0,229,255,.08);
+}
+
+.icon {
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+.card h3 {
+    margin-bottom: 14px;
+    font-size: 20px;
+}
+
+.card p {
+    color: #888;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* MY WORKS */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.work {
+    position: relative;
+    height: 430px;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid #26343a;
+}
+
+.work img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .7s;
+}
+
+.work:hover img {
+    transform: scale(1.1);
+    filter: brightness(.45);
+}
+
+.work-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 35px 28px;
+    padding-top: 190px;
+    background: linear-gradient(transparent,rgba(0,0,0,.96));
+    transition: .5s;
+}
+
+.work-icon {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.work-overlay h3 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.work-overlay p {
+    color: #bbb;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* SOFTWARE */
+
+.software-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+
+.software-card {
+    min-height: 105px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    background: #090d0f;
+    border: 1px solid #26343a;
+    border-radius: 14px;
+    transition: .3s;
+}
+
+.software-card:hover {
+    border-color: #00e5ff;
+    transform: translateY(-5px);
+}
+
+.software-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #151a1d;
+    color: #00e5ff;
+    font-weight: bold;
+}
+
+.software-card h3 {
+    font-size: 14px;
+}
+
+.software-card p {
+    color: #777;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* ABOUT */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about h2 {
+    font-size: 55px;
+    line-height: .95;
+}
+
+.about p {
+    margin-top: 25px;
+    color: #999;
+    line-height: 1.8;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.stat {
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #090d0f;
+    border: 1px solid #26343a;
+    border-radius: 15px;
+}
+
+.stat h3 {
+    color: #00e5ff;
+    font-size: 45px;
+}
+
+.stat p {
+    color: #777;
+    margin-top: 8px;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+    background:
+        linear-gradient(rgba(0,0,0,.88),rgba(0,0,0,.96)),
+        url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=80")
+        center/cover;
+}
+
+.contact h2 {
+    font-size: clamp(45px,7vw,80px);
+}
+
+.contact > p {
+    margin: 18px 0 30px;
+    color: #888;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px auto;
+}
+
+.contact-links a {
+    color: #00e5ff;
+    border: 1px solid #26343a;
+    padding: 11px 17px;
+    border-radius: 25px;
+    transition: .3s;
+}
+
+.contact-links a:hover {
+    background: #00e5ff;
+    color: #000;
+}
+
+.contact-form {
+    max-width: 650px;
+    margin: 35px auto 0;
+    display: grid;
+    gap: 13px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #26343a;
+    border-radius: 10px;
+    background: #090d0f;
+    color: white;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: #00e5ff;
+}
+
+.contact-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.contact-form button {
+    padding: 16px;
+    border: 0;
+    border-radius: 30px;
+    background: #00e5ff;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.contact-form button:hover {
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #666;
+    font-size: 12px;
+    border-top: 1px solid #161a1c;
+    background: #020303;
+}
+
+/* REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:1000px) {
+    .service-grid,
+    .software-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:700px) {
+    nav {
+        padding: 0 5%;
+    }
+
+    nav ul {
+        display: none;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+
+    .hero {
+        padding: 120px 6% 70px;
+    }
+
+    .hero h1 {
+        font-size: 60px;
+    }
+
+    .drone {
+        right: -100px;
+        top: 17%;
+        transform: scale(.65);
+    }
+
+    .service-grid,
+    .gallery,
+    .software-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .work {
+        height: 380px;
+    }
+
+    .section-heading h2,
+    .about h2 {
+        font-size: 43px;
+    }
+
+    .contact h2 {
+        font-size: 48px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .drone,
+    .rotor {
+        animation: none;
+    }
+
+    * {
+        scroll-behavior: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">MAYURAN<span>.</span></div>
+
+    <ul>
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#services">SERVICES</a></li>
+        <li><a href="#works">MY WORKS</a></li>
+        <li><a href="#skills">SKILLS</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <div class="small-title">MAYURAN PICTURES</div>
+
+        <h1>
+            CAPTURE.<br>
+            <span class="outline">EDIT.</span><br>
+            CREATE.
+        </h1>
+
+        <p>
+            We capture unforgettable moments and transform them
+            into cinematic visual stories through photography,
+            video editing, photo albums and aerial cinematography.
+        </p>
+
+        <div class="buttons">
+            <a href="#works" class="btn primary">VIEW MY WORKS →</a>
+            <a href="#contact" class="btn secondary">CONTACT US →</a>
+        </div>
+    </div>
+
+    <!-- ANIMATED DRONE -->
+
+    <div class="drone" id="drone">
+
+        <div class="arm front-left"></div>
+        <div class="arm front-right"></div>
+        <div class="arm back-left"></div>
+        <div class="arm back-right"></div>
+
+        <div class="rotor front-left"></div>
+        <div class="rotor front-right"></div>
+        <div class="rotor back-left"></div>
+        <div class="rotor back-right"></div>
+
+        <div class="drone-body"></div>
+
+        <div class="drone-camera">
+            <div class="drone-lens"></div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="reveal" id="services">
+
+    <div class="section-heading">
+        <h2>WHAT I <span>DO</span></h2>
+        <p>Professional visual services for events, brands and memories.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="card">
+            <div class="icon">📸</div>
+            <h3>Event Photography</h3>
+            <p>Weddings, celebrations, college events and special moments captured beautifully.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎬</div>
+            <h3>Video Editing</h3>
+            <p>Cinematic videos, reels, event highlights and professional creative edits.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎨</div>
+            <h3>Photo Editing</h3>
+            <p>Professional retouching, colour correction and creative photo manipulation.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚁</div>
+            <h3>Aerial Cinematography</h3>
+            <p>Cinematic drone footage, aerial photography and dynamic aerial visuals.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- MY WORKS -->
+
+<section class="reveal" id="works">
+
+    <div class="section-heading">
+        <h2>MY <span>WORKS</span></h2>
+        <p>A collection of photography, cinematography and editing projects.</p>
+    </div>
+
+    <div class="gallery">
+
+        <div class="work">
+            <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=1200&q=85" alt="Aerial Cinematography">
+            <div class="work-overlay">
+                <div class="work-icon">🚁</div>
+                <h3>Aerial Cinematography</h3>
+                <p>Cinematic drone shots, aerial photography and creative aerial visuals.</p>
+            </div>
+        </div>
+
+        <div class="work">
+            <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=85" alt="Video Editing">
+            <div class="work-overlay">
+                <div class="work-icon">🎬</div>
+                <h3>Video Editing</h3>
+                <p>Reels, cinematic videos, event highlights and creative edits.</p>
+            </div>
+        </div>
+
+        <div class="work">
+            <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&q=85" alt="Photo Album">
+            <div class="work-overlay">
+                <div class="work-icon">📸</div>
+                <h3>Photo Album</h3>
+                <p>Beautifully arranged event moments preserved as memorable photo albums.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SOFTWARE -->
+
+<section class="reveal" id="skills">
+
+    <div class="section-heading">
+        <h2>SOFTWARE <span>I USE</span></h2>
+        <p>Tools used for editing and creative production.</p>
+    </div>
+
+    <div class="software-grid">
+
+        <div class="software-card">
+            <div class="software-icon">Pr</div>
+            <div><h3>Premiere Pro</h3><p>Video Editing</p></div>
+        </div>
+
+        <div class="software-card">
+            <div class="software-icon">DR</div>
+            <div><h3>DaVinci Resolve</h3><p>Color Grading</p></div>
+        </div>
+
+        <div class="software-card">
+            <div class="software-icon">Ps</div>
+            <div><h3>Photoshop</h3><p>Photo Editing</p></div>
+        </div>
+
+        <div class="software-card">
+            <div class="software-icon">Lr</div>
+            <div><h3>Lightroom</h3><p>Photo Color</p></div>
+        </div>
+
+        <div class="software-card">
+            <div class="software-icon">Ai</div>
+            <div><h3>Illustrator</h3><p>Graphic Design</p></div>
+        </div>
+
+        <div class="software-card">
+            <div class="software-icon">C</div>
+            <div><h3>CorelDRAW</h3><p>Design</p></div>
+        </div>
+
+        <div class="software-card">
+            <div class="software-icon">CC</div>
+            <div><h3>CapCut</h3><p>Reels & Shorts</p></div>
+        </div>
+
+        <div class="software-card">
+            <div class="software-icon">🎨</div>
+            <div><h3>Creative Design</h3><p>Visual Concepts</p></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about reveal" id="about">
+
+    <div>
+        <div class="small-title">ABOUT MAYURAN PICTURES</div>
+
+        <h2>VISUALS THAT<br><span>FEEL ALIVE.</span></h2>
+
+        <p>
+            MAYURAN PICTURES focuses on photography,
+            video editing, photo albums and aerial
+            cinematography.
+
+            <br><br>
+
+            Every project is created with attention
+            to detail, cinematic visuals and a strong
+            creative identity.
+        </p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h3>4+</h3>
+            <p>Creative Services</p>
+        </div>
+
+        <div class="stat">
+            <h3>8</h3>
+            <p>Creative Tools</p>
+        </div>
+
+        <div class="stat">
+            <h3>∞</h3>
+            <p>Creative Ideas</p>
+        </div>
+
+        <div class="stat">
+            <h3>24/7</h3>
+            <p>Passion</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact reveal" id="contact">
+
+    <div class="small-title">LET'S CREATE SOMETHING</div>
+
+    <h2>HAVE A PROJECT?</h2>
+
+    <p>Contact MAYURAN PICTURES for your next creative project.</p>
+
+    <div class="contact-links">
+
+        <a href="tel:9363253765">📞 9363253765</a>
+
+        <a href="mailto:mayuranpictures@gmail.com">
+            ✉️ mayuranpictures@gmail.com
+        </a>
+
+        <a href="https://instagram.com/iam_bhavann" target="_blank" rel="noopener">
+            📷 @iam_bhavann
+        </a>
+
+    </div>
+
+    <form class="contact-form" id="contactForm">
+
+        <input type="text" id="name" placeholder="Your Name" required>
+
+        <input type="email" id="email" placeholder="Your Email" required>
+
+        <input type="tel" id="phone" placeholder="Phone Number">
+
+        <select id="service" required>
+            <option value="">Select Service</option>
+            <option>Event Photography</option>
+            <option>Aerial Cinematography</option>
+            <option>Video Editing</option>
+            <option>Photo Editing</option>
+            <option>Photo Album</option>
+        </select>
+
+        <textarea id="message" placeholder="Tell me about your project..." required></textarea>
+
+        <button type="submit">SEND MESSAGE</button>
+
+    </form>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 MAYURAN PICTURES
+    <br><br>
+    Photography • Editing • Aerial Cinematography
+</footer>
+
+<script>
+
+/* SCROLL REVEAL */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach((entry) => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+
+    });
+
+}, { threshold: 0.12 });
+
+revealElements.forEach(element => observer.observe(element));
+
+
+/* DRONE RANDOM FLYING MOVEMENT */
+
+const drone = document.getElementById("drone");
+
+const positions = [
+    { right: "8%", top: "18%" },
+    { right: "18%", top: "27%" },
+    { right: "5%", top: "38%" },
+    { right: "25%", top: "22%" },
+    { right: "12%", top: "45%" },
+    { right: "30%", top: "34%" }
+];
+
+let currentPosition = -1;
+
+function moveDrone() {
+
+    let nextPosition;
+
+    do {
+        nextPosition = Math.floor(Math.random() * positions.length);
+    } while (nextPosition === currentPosition);
+
+    currentPosition = nextPosition;
+
+    const position = positions[nextPosition];
+
+    drone.style.right = position.right;
+    drone.style.top = position.top;
+
+}
+
+moveDrone();
+
+setInterval(moveDrone, 5000);
+
+
+/* CONTACT FORM - WHATSAPP */
+
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const service = document.getElementById("service").value;
+    const message = document.getElementById("message").value.trim();
+
+    const whatsappMessage =
+        `Hello MAYURAN PICTURES!\n\n` +
+        `Name: ${name}\n` +
+        `Email: ${email}\n` +
+        `Phone: ${phone}\n` +
+        `Service: ${service}\n` +
+        `Message: ${message}`;
+
+    const whatsappURL =
+        "https://wa.me/919363253765?text=" +
+        encodeURIComponent(whatsappMessage);
+
+    window.open(whatsappURL, "_blank");
+
+});
+
+</script>
+
+</body>
+</html>
